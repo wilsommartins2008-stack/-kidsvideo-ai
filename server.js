@@ -19,7 +19,7 @@ app.post("/api/generate-video", async (req,res)=>{
     const {prompt, style, ratio} = req.body || {};
     if(!prompt) return res.status(400).json({error:"Prompt vazio."});
     const finalPrompt = `${style || "3D infantil colorido e educativo"}. ${prompt}. Conteúdo apropriado para crianças, personagens fofos, expressões alegres, cenário seguro, visual educativo e colorido.`;
-    const task = await client.imageToVideo.create({
+    const task = await client.textToVideo.create({
       model: "gen4.5",
       promptText: finalPrompt,
       ratio: ratio === "720:1280" ? "720:1280" : "1280:720",
